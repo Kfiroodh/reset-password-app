@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Reset Password</title>
+</head>
+<body>
+  <h2>Reset Your Password</h2>
+
+  <input type="password" id="password" placeholder="Enter new password" />
+  <button onclick="resetPassword()">Update Password</button>
+
+  <script>
+    const params = new URLSearchParams(window.location.hash.substring(1));
+    const access_token = params.get("access_token");
+
+    async function resetPassword() {
+      const password = document.getElementById("password").value;
+
+      const res = await fetch("https://zvzhoqlokdnalqdmoqmj.supabase.co", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + access_token
+        },
+        body: JSON.stringify({ password })
+      });
+
+      if (res.ok) {
+        alert("Password updated successfully");
+      } else {
+        alert("Error updating password");
+      }
+    }
+  </script>
+</body>
+</html>
